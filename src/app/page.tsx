@@ -1,103 +1,108 @@
-import Image from "next/image";
+import { LeftArrowAnimation } from "@/components/custom/left-arrow/left-arrow-animation";
+import { LeftArrow } from "@/components/custom/left-arrow/left-arrow";
+import { RightArrow } from "@/components/custom/right-arrow/right-arrow";
+import { RightArrowAnimation } from "@/components/custom/right-arrow/right-arrow-animation";
+import Link from "next/link";
+import { StarsBackground } from "@/components/animate-ui/components/backgrounds/stars";
+import { AuroraText } from "@/components/magicui/aurora-text";
+import { ScrambleText } from "@/components/custom/text/scramble-text";
+import { FadeInText } from "@/components/custom/text/fade-in-text";
+import { NavOptions } from "@/app/components/nav-options";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Home",
+  description: "Welcome to Prakasit Jaiharn's creative developer portfolio. Explore innovative web experiences, stunning animations, and cutting-edge frontend development showcasing skills in React, Next.js, and modern web technologies.",
+  openGraph: {
+    title: "Prakasit Jaiharn | Creative Developer Portfolio - Home",
+    description: "Welcome to Prakasit Jaiharn's creative developer portfolio. Explore innovative web experiences and stunning animations.",
+    url: "/",
+    images: [
+      {
+        url: "/og-home.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Prakasit Jaiharn Portfolio Home Page",
+      },
+    ],
+  },
+  twitter: {
+    title: "Prakasit Jaiharn | Creative Developer Portfolio - Home",
+    description: "Welcome to Prakasit Jaiharn's creative developer portfolio. Explore innovative web experiences and stunning animations.",
+    images: ["/og-home.jpg"],
+  },
+};
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+    <div className="flex flex-col w-full h-screen">
+      <nav className="flex flex-row justify-between w-full h-fit bg-void-black gap-4 p-10">
+        <Logo />
+        <NavOptions />
+      </nav>
+      <main className="min-w-full flex-1">
+        <HomeContent />
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      <footer className="w-full h-fit bg-void-black">
+        <FooterContent />
       </footer>
+    </div>
+  );
+}
+
+function HomeContent() {
+  return (
+    <StarsBackground className="min-w-full flex-1 flex flex-col items-center justify-center">
+      <div className="min-w-full flex-1 flex flex-col items-center justify-center relative">
+        <LeftArrowAnimation>
+          <LeftArrow href="/" label="About" />
+        </LeftArrowAnimation>
+        <FadeInText
+          delay={3}
+          fadeInOnLoad
+          className="text-9xl font-space absolute top-[15%] left-1/2 -translate-x-1/2"
+        >
+          <AuroraText colors={["#FFD700", "#FFA500", "#FFFF00"]} speed={3}>
+            Home
+          </AuroraText>
+        </FadeInText>
+        <ScrambleText
+          className="text-2xl font-space text-supernova-gold"
+          scrambleOnLoad
+          scrambleOnPointerEnter={false}
+        >
+          <p className="text-2xl font-space text-supernova-gold">
+            Above the sky lie stars and planets—yet one place stands apart.
+          </p>
+        </ScrambleText>
+        <RightArrowAnimation>
+          <RightArrow href="/" label="Showcase" />
+        </RightArrowAnimation>
+      </div>
+    </StarsBackground>
+  );
+}
+
+function Logo() {
+  return (
+    <Link href="/" className="w-fit h-fit self-end">
+      <h1 className="text-2xl font-space text-supernova-gold">PrakasitJ</h1>
+    </Link>
+  );
+}
+
+function FooterContent() {
+  return (
+    <div className="w-full h-fit bg-void-black flex gap-4 p-10 flex-row justify-between font-space">
+      <Link href="https://github.com/PrakasitJ" className="text-supernova-gold" target="_blank">
+        Github : PrakasitJ
+      </Link>
+      <Link href="https://www.linkedin.com/in/prakasit-jaiharn-233948328/" className="text-supernova-gold" target="_blank">
+        LinkedIn : Prakasit Jaiharn
+      </Link>
+      <Link href="mailto:big0231@gmail.com" className="text-supernova-gold" target="_blank">
+        Email : big0231@gmail.com
+      </Link>
     </div>
   );
 }
