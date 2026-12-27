@@ -116,9 +116,8 @@ portfolio/
 │   ├── components/              # Reusable components
 │   │   ├── animate-ui/          # Animation UI components
 │   │   ├── custom/              # Custom components
-│   │   │   ├── left-arrow/      # Left arrow animations
-│   │   │   ├── right-arrow/     # Right arrow animations
 │   │   │   └── text/            # Text animations
+│   │   ├── space/               # Shared star field, page travel, planet
 │   │   ├── gsap/                # GSAP-powered components
 │   │   ├── magicui/             # Magic UI effects
 │   │   └── ui/                  # Base UI components
@@ -135,7 +134,7 @@ portfolio/
 - `AuroraText` - Gradient animated text
 - `ScrambleText` - Matrix-style text effects
 - `FadeInText` - Smooth entrance animations
-- `StarsBackground` - Interactive starfield
+- `Space` / `Sky` - One star field behind every page, with flights between pages
 - `LiquidGlass` - GSAP liquid animations
 
 ### Visual Effects
@@ -145,7 +144,7 @@ portfolio/
 - `ScratchToReveal` - Interactive reveals
 
 ### Navigation
-- `LeftArrow` / `RightArrow` - Animated navigation
+- `Waypoint` - Arrow link that points the way to a neighbouring page
 - `NavOptions` - Navigation components
 - `SmoothCursor` - Custom cursor effects
 

@@ -22,9 +22,9 @@ export function NavOptions() {
 
     const navItems = [
       { href: "/", text: "Home", path: "/" },
-      { href: "/", text: "About", path: "/about" },
-      { href: "/", text: "Showcase", path: "/showcase" },
-      { href: "/", text: "Contact", path: "/contact" },
+      { href: "/about", text: "About", path: "/about" },
+      { href: "/showcase", text: "Showcase", path: "/showcase" },
+      { href: "/contact", text: "Contact", path: "/contact" },
     ];
 
     return (

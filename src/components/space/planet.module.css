@@ -1,0 +1,69 @@
+/* Two eased back-and-forth moves, a quarter turn apart, trace the ellipse.
+   The satellite is drawn twice so it can pass both behind and in front of the planet. */
+.x {
+  transform: translateX(119px);
+}
+
+.y {
+  transform: translateY(31px);
+}
+
+.behind {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .x {
+    animation: across 8s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  }
+
+  .y {
+    animation: down 8s cubic-bezier(0.37, 0, 0.63, 1) -4s infinite alternate;
+  }
+
+  .front {
+    animation: first-half 16s step-end infinite;
+  }
+
+  .behind {
+    animation: second-half 16s step-end infinite;
+  }
+}
+
+@keyframes across {
+  from {
+    transform: translateX(-168px);
+  }
+  to {
+    transform: translateX(168px);
+  }
+}
+
+@keyframes down {
+  from {
+    transform: translateY(-44px);
+  }
+  to {
+    transform: translateY(44px);
+  }
+}
+
+@keyframes first-half {
+  0% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes second-half {
+  0% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}

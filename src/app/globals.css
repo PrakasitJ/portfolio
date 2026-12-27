@@ -151,4 +151,8 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Keeps overscroll dark on the space pages. */
+  html:has([data-space]) {
+    background: #000;
+  }
 }
